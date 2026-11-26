@@ -1,2 +1,1 @@
-# music-danceability-analysis
-Exploring the evolution of music danceability across decades &amp; genres.
+# The Evolution of Music Danceability Across Decades and Genres
