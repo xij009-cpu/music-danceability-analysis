@@ -69,6 +69,30 @@ To investigate how danceability has changed over time, I calculated the average 
 
 Average danceability declined from approximately 0.604 in the 1920s to 0.476 in the 1940s. Beginning in the 1950s, average danceability gradually increased through the 2000s. This suggests that the evolution of danceability has not followed a consistently increasing or decreasing trend over time.
 
+### Interesting Aggregate Table
+
+To examine the representation of different musical genres over time, I created a pivot table displaying the number of tracks associated with each selected genre within each decade.
+
+| Decade | Classical | Latin | Pop | Rock | Soul |
+|---:|---:|---:|---:|---:|---:|
+| 1920 | 529 | 0 | 0 | 1 | 103 |
+| 1930 | 996 | 0 | 0 | 0 | 540 |
+| 1940 | 4218 | 1 | 0 | 3 | 208 |
+| 1950 | 5960 | 51 | 0 | 48 | 1900 |
+| 1960 | 2600 | 122 | 22 | 4228 | 3705 |
+| 1970 | 1070 | 763 | 83 | 9728 | 3230 |
+| 1980 | 1656 | 1679 | 267 | 8102 | 1467 |
+| 1990 | 1050 | 3610 | 724 | 5407 | 1089 |
+| 2000 | 427 | 3661 | 2465 | 2380 | 429 |
+| 2010 | 428 | 3774 | 6668 | 1975 | 153 |
+| 2020 | 61 | 1507 | 1679 | 154 | 41 |
+
+The table reveals substantial differences in genre representation across decades. Classical and soul music are more strongly represented in earlier decades, while pop and latin music become more prominent in later decades. Rock has its highest track count in the 1970s.
+
+Several genres have very few or no observations before 1970, making comparisons of average danceability across genres less reliable during these earlier periods. This finding supports my decision to restrict the genre-specific trend visualization to 1970 onward.
+
+Since a track may be associated with multiple genres, the counts across genre columns are not necessarily mutually exclusive.
+
 #### Danceability Trends Across Musical Genres
 
 To determine whether changes in danceability differ across musical genres, I compared the average danceability of classical, latin, pop, rock, and soul tracks across decades from 1970 onward.
