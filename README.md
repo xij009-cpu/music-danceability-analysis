@@ -1,7 +1,9 @@
 # The Evolution of Music Danceability Across Decades and Genres
 ## By Xiaotong Jiang ##
 ## Introduction
-Music has evolved over the past century as musical styles, recording technologies, and listening perferences have changed. This project will investigate the following research Question: **How has the danceability of music changed over time, and do these trends differ across musical genres?** Understanding these trends may provide insight into the evolution of musical characteristics and how rhytmic patterns and musical preferences have changed over time.
+Music has evolved over the past century as musical styles, recording technologies, and listening perferences have changed. This project will investigate the following research question: **How has the danceability of music changed over time, and do these trends differ across musical genres?** 
+
+Understanding these trends may provide insight into the evolution of musical characteristics and how rhytmic patterns and musical preferences have changed over time.
 ### Dataset Description
 This project uses two Spotify datasets: tracks.csv and artists.csv.
 
@@ -15,3 +17,26 @@ The tracks dataset contains 586,672 rows and 22 columns, with each row represent
 5. 'genres': musical genres associated with each artist
 
 Additional audio characteristics, such as energy, acousticness, loudness, instrumentalness, and track duration, will be used later to develop a classification model to help predict whether a track was released before 2000 or in or after 2000.
+
+## Data Cleaning and Exporatory Data Analysis
+### Data cleaning
+Before conduction the analysis, I performed several data cleaning steps to prepare the datasets for examining dancebility across decades and musical genres.
+#### Processing Release Dates
+The original 'release_date' column contains inconsistent date format. Some observations contain a complete release data, while other contain only the release year, so I extracted the first four character of each release date and converted them into integers representing the release year and created a decade column to group tracks. I excluded tracks released before 1920 because the earlier period was underrepresented in the dataset.
+#### Merging Tracks and Artists
+Since a track may be associated with multiple artists, I extracted individual artist IDs from the 'id_artists' column and expanded the dataset so that each row represented a track-artist pair. Then, I performed a left merge with the artists dataset using artist IDs, preserving tracks even when their corresponding artist information was unavailable.
+#### Handling Missing Genre Information
+Empty genre lists were replaced with NaN to consistently represent missing genre information.
+#### Processing and Selecting Genre
+Since an artist may be associated with multiple genres, I extracted individual genre tags and expanded the dataset. Duplicated track-genre pairs were removed to ensure that each track was counted only once within each genre. I selected five musical genres for comparison: classical, latin, pop, rock, and soul. Due to the underrepresentation of several genres in earlier decades, I restricted the genre specific trend visualization to tracks released from 1970 onward. The overall danceability analysis includes tracks released form 1920 onward.
+#### Preview of the Cleaned Dataset
+
+The following table displays the first five rows of the cleaned dataset, including the columns most relevant to the research question.
+
+| name | year | decade | danceability | genre_list |
+|---|---:|---:|---:|---|
+| Weather Bird | 1923 | 1920 | 0.831 | soul |
+| Ain't Misbehavin' | 1923 | 1920 | 0.665 | soul |
+| St. Louis Blues | 1923 | 1920 | 0.355 | soul |
+| St. Louis Blues (with Louis Armstrong) | 1923 | 1920 | 0.408 | soul |
+| Sobbin' Hearted Blues | 1923 | 1920 | 0.415 | soul |
