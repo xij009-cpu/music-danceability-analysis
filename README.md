@@ -210,3 +210,42 @@ There is statistically significant evidence that tracks released in or after 200
 
 This result supports the overall trend observed in the exploratory data analysis. However, it does not establish that release year directly causes changes in danceability, since other factors, such as genre representation, may also contribute to the observed difference.
 
+
+## Framing a Prediction Problem
+
+### Prediction Problem
+
+Based on the findings from the exploratory data analysis and hypothesis testing, I want to investigate whether musical characteristics can be used to predict a track's release period.
+
+My prediction problem is a binary classification problem: predicting whether a track was released before 2000 or in or after 2000 using its audio characteristics.
+
+### Response Variable
+
+The response variable is `after_2000`, a boolean variable created from the release year.
+
+- False: The track was released before 2000.
+- True: The track was released in or after 2000.
+
+I selected this response variable because the previous hypothesis test showed a statistically significant difference in average danceability between these two release periods. I want to further investigate whether audio characteristics can distinguish tracks from these periods.
+
+### Evaluation Metric
+
+I selected the F1 score as the primary evaluation metric because the dataset contains an unequal number of tracks from the two release periods.
+
+| Release Period | Number of Tracks | Percentage |
+|---|---:|---:|
+| Before 2000 | 64,218 | 72.05% |
+| 2000 or later | 24,913 | 27.95% |
+
+Accuracy alone may be misleading because a model that always predicts the majority class could achieve approximately 72.05% accuracy without correctly identifying any tracks released in or after 2000.
+
+The F1 score balances precision and recall for the positive class, which represents tracks released in or after 2000. I will also report accuracy as a secondary evaluation metric.
+
+### Information Available at the Time of Prediction
+
+At the time of prediction, I assume that the audio characteristics of a track are available, but its actual release date is unknown.
+
+Therefore, I will use audio characteristics such as danceability, energy, acousticness, loudness, instrumentalness, and track duration as predictive features.
+
+I will exclude release year, release date, and decade because these variables directly reveal the response variable and would result in data leakage.
+
