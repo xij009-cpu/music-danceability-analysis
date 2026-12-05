@@ -1,7 +1,7 @@
 ---
-# The Evolution of Music Danceability Across Decades and Genres
-
-By Xiaotong Jiang
+layout: default
+title: "The Evolution of Music Danceability Across Decades and Genres"
+description: "By Xiaotong Jiang"
 ---
 ## Introduction
 Music has evolved over the past century as musical styles, recording technologies, and listening perferences have changed. This project will investigate the following research question: **How has the danceability of music changed over time, and do these trends differ across musical genres?** 
