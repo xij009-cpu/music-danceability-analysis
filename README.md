@@ -100,3 +100,64 @@ The table reveals substantial differences in genre representation across decades
 Several genres have very few or no observations before 1970, making comparisons of average danceability across genres less reliable during these earlier periods. This finding supports my decision to restrict the genre-specific trend visualization to 1970 onward.
 
 Since a track may be associated with multiple genres, the counts across genre columns are not necessarily mutually exclusive.
+
+## Assessment of Missingness
+
+### NMAR Analysis
+
+One column in the merged dataset that may be Not Missing at Random (NMAR) is `genres`. The probability of an artist's genre information being missing may depend on the actual genre of the artist. For example, artists associated with less widely recognized, niche, or difficult-to-classify musical genres may be less likely to have their genres documented.
+
+If the probability of missingness depends on the unobserved genre itself, the missingness mechanism would be NMAR.
+
+Additional information about Spotify's genre classification process, the availability of artist metadata, and whether artists have been reviewed for genre classification could help explain why genre information is missing. If these additional observed variables fully explain the missingness without requiring knowledge of the missing genre itself, the missingness could instead be considered Missing at Random (MAR).
+
+### Missingness Dependency
+Approximately 3.46% of the observations in the merged track-artist dataset contain missing follower information. Since an artist may be associated with multiple tracks, I aggregated the data by artist ID before conducting the permutation tests to avoid counting the same artist multiple times.
+
+I investigated whether the missingness of `followers` depends on an artist's average track release year or average track energy. For each test, I randomly shuffled the missingness labels 10,000 times to generate an empirical null distribution while keeping the observed characteristics fixed.
+
+#### Permutation Test 1: Release Year
+
+**Null Hypothesis:** The distribution of artists' average track release years is the same regardless of whether follower information is missing.
+
+**Alternative Hypothesis:** The distribution of artists' average track release years differs depending on whether follower information is missing.
+
+**Test Statistic:** Absolute difference in mean release year between artists with and without missing follower information.
+
+**Significance Level:** 0.05
+
+**Observed Test Statistic:** 5.3359 years
+
+**Empirical P-value:** 0.0
+
+<iframe src="assets/followers_missingness_year.html" width="100%" height="500" frameborder="0"></iframe>
+
+Artists with missing follower information had an average track release year of approximately 2001.31, compared with 1995.97 for artists with available follower information.
+
+None of the 10,000 simulated test statistics were at least as extreme as the observed difference. Since the empirical p-value is below the significance level of 0.05, I reject the null hypothesis. There is statistically significant evidence that the missingness of follower information is associated with artists' average track release years.
+
+#### Permutation Test 2: Energy
+
+**Null Hypothesis:** The distribution of artists' average track energy is the same regardless of whether follower information is missing.
+
+**Alternative Hypothesis:** The distribution of artists' average track energy differs depending on whether follower information is missing.
+
+**Test Statistic:** Absolute difference in mean energy between artists with and without missing follower information.
+
+**Significance Level:** 0.05
+
+**Observed Test Statistic:** 0.003486
+
+**Empirical P-value:** 0.0821
+
+<iframe src="assets/followers_missingness_energy.html" width="100%" height="500" frameborder="0"></iframe>
+
+Approximately 8.21% of the 10,000 simulated test statistics were at least as extreme as the observed difference. Since the p-value of 0.0821 is greater than the significance level of 0.05, I fail to reject the null hypothesis.
+
+There is insufficient statistical evidence that the missingness of follower information depends on artists' average track energy. However, this does not establish that the two variables are independent.
+
+#### Conclusion
+
+Overall, the permutation tests provide statistically significant evidence that the missingness of follower information is associated with artists' average track release years, while there is insufficient evidence of an association with average track energy.
+
+These findings suggest that follower information is unlikely to be Missing Completely at Random (MCAR), since its missingness is associated with an observed variable. However, these results alone cannot establish whether the underlying missingness mechanism is MAR or NMAR.
