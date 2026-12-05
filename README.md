@@ -249,3 +249,48 @@ Therefore, I will use audio characteristics such as danceability, energy, acoust
 
 I will exclude release year, release date, and decade because these variables directly reveal the response variable and would result in data leakage.
 
+## Baseline Model
+
+### Model Description
+
+For my baseline model, I used a Decision Tree Classifier to predict whether a track was released before 2000 or in or after 2000.
+
+The baseline model uses two features:
+
+| Feature | Variable Type | Description |
+|---|---|---|
+| `danceability` | Quantitative | How suitable a track is for dancing, measured on a scale from 0 to 1. |
+| `energy` | Quantitative | The perceived intensity and activity of a track, measured on a scale from 0 to 1. |
+
+The baseline model contains two quantitative features, zero ordinal features, and zero nominal features. Therefore, no categorical encoding is required. Feature scaling is also unnecessary because decision trees make predictions based on feature thresholds rather than distances between observations.
+
+### Model Training
+
+I split the dataset into a training set containing 80% of the observations and a testing set containing the remaining 20%.
+
+| Dataset | Number of Tracks |
+|---|---:|
+| Training Set | 71,304 |
+| Testing Set | 17,827 |
+| Total | 89,131 |
+
+I used a sklearn Pipeline containing a Decision Tree Classifier with a maximum depth of 3 and a random state of 42.
+
+The maximum depth was restricted to keep the baseline model relatively simple and provide a starting point for evaluating the improvements made in the final model.
+
+The model was fitted using only the training data and evaluated on the testing data.
+
+### Model Performance
+
+| Evaluation Metric | Score |
+|---|---:|
+| F1 Score | 0.4664 |
+| Accuracy | 0.7627 |
+
+The baseline model achieved an accuracy of approximately 76.27% and an F1 score of approximately 0.4664 on the testing set.
+
+Although the accuracy is higher than the majority-class benchmark, the relatively low F1 score suggests that the model has difficulty identifying tracks released in or after 2000.
+
+Since F1 score is my primary evaluation metric, I do not consider the baseline model's performance satisfactory. However, the results suggest that danceability and energy contain some useful information for predicting a track's release period.
+
+In the final model, I will introduce additional audio characteristics, perform feature engineering, and tune the decision tree's hyperparameters to improve prediction performance.
