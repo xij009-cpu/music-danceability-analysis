@@ -294,3 +294,91 @@ Although the accuracy is higher than the majority-class benchmark, the relativel
 Since F1 score is my primary evaluation metric, I do not consider the baseline model's performance satisfactory. However, the results suggest that danceability and energy contain some useful information for predicting a track's release period.
 
 In the final model, I will introduce additional audio characteristics, perform feature engineering, and tune the decision tree's hyperparameters to improve prediction performance.
+
+
+## Final Model
+
+### Additional Features
+
+To improve the performance of my baseline model, I retained danceability and energy and introduced four additional quantitative audio features.
+
+| Feature | Reason for Including |
+|---|---|
+| `acousticness` | Recording technologies and the use of acoustic versus electronic instruments may differ across release periods. |
+| `loudness` | Changes in recording, mixing, and production techniques over time may influence the overall loudness of tracks. |
+| `instrumentalness` | The prominence of instrumental music and vocals may vary across musical styles and release periods. |
+| `duration_ms` | Track duration may reflect changes in recording formats, music distribution, and listening preferences over time. |
+
+### Feature Engineering
+
+In addition to the original audio characteristics, I engineered two new quantitative features.
+
+#### Rhythmic Energy
+
+Rhythmic Energy = Danceability × Energy
+
+Danceability measures how suitable a track is for dancing, while energy measures its perceived intensity and activity.
+
+Combining these two variables allows the model to capture tracks that are both highly danceable and energetic. This interaction may help distinguish release periods because rhythmic patterns, production styles, and the popularity of dance-oriented music have changed over time.
+
+#### Acoustic-Instrumental Interaction
+
+Acoustic-Instrumental Interaction = Acousticness × Instrumentalness
+
+This feature captures tracks that have both high acousticness and high instrumentalness.
+
+Older and newer tracks may differ in their use of acoustic instruments, electronic production, and vocals. Combining acousticness and instrumentalness allows the model to capture these characteristics together rather than considering them only individually.
+
+These two engineered features were implemented using a FunctionTransformer within a sklearn Pipeline containing the Decision Tree Classifier.
+
+The final model uses six original quantitative features and two engineered quantitative features, resulting in eight features in total.
+
+### Hyperparameter Tuning
+
+I retained the Decision Tree Classifier because it can capture nonlinear relationships between audio characteristics and release periods.
+
+To improve the model while controlling its complexity, I tuned two hyperparameters:
+
+| Hyperparameter | Values Tested | Best Value |
+|---|---|---|
+| `max_depth` | 3, 5, 10, 15, 20 | 10 |
+| `min_samples_leaf` | 1, 10, 50, 100 | 1 |
+
+The maximum depth controls how complex the decision tree can become. A shallow tree may underfit the data, while an excessively deep tree may overfit the training data.
+
+The minimum number of samples per leaf controls the minimum number of observations required in a terminal node. Increasing this value may reduce overfitting by preventing the model from creating overly specific decision rules.
+
+I used GridSearchCV with five-fold cross-validation and F1 score as the scoring metric to identify the best combination of hyperparameters using only the training data.
+
+The best combination was a maximum depth of 10 and a minimum of 1 sample per leaf, achieving a mean cross-validation F1 score of approximately 0.7044.
+
+### Final Model Performance
+
+I trained and evaluated the final model using the same training and testing datasets as the baseline model to ensure a consistent comparison.
+
+| Evaluation Metric | Baseline Model | Final Model | Improvement |
+|---|---:|---:|---:|
+| F1 Score | 0.4664 | 0.7112 | +0.2448 |
+| Accuracy | 0.7627 | 0.8470 | +0.0843 |
+
+The final model achieved an F1 score of approximately 0.7112 and an accuracy of approximately 84.70% on the testing set.
+
+Compared with the baseline model, the final model improved the F1 score by approximately 52.5% relative to the baseline and increased accuracy by approximately 8.43 percentage points.
+
+These results suggest that incorporating additional audio characteristics, engineering interaction features, and tuning the decision tree's hyperparameters collectively improved the model's ability to distinguish between the two release periods.
+
+Although the final model performs substantially better than the baseline model, it still makes incorrect predictions. Musical characteristics may overlap across release periods, and audio features alone cannot perfectly determine when a track was released.
+
+
+### Confusion Matrix
+
+To further evaluate the performance of the final model, I created a confusion matrix comparing the actual and predicted release periods of tracks in the testing dataset.
+
+<iframe src="assets/final_model_confusion_matrix.html" width="100%" height="500" frameborder="0"></iframe>
+
+The final model correctly classified 11,740 tracks released before 2000 and 3,359 tracks released in or after 2000.
+
+However, 1,093 tracks released before 2000 were incorrectly classified as tracks released in or after 2000, while 1,635 tracks released in or after 2000 were incorrectly classified as older tracks.
+
+The model is better at correctly identifying tracks released before 2000 than tracks released in or after 2000. This difference suggests that there is still room for improvement, particularly in identifying more recently released tracks.
+
