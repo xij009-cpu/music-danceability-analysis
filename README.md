@@ -382,3 +382,67 @@ However, 1,093 tracks released before 2000 were incorrectly classified as tracks
 
 The model is better at correctly identifying tracks released before 2000 than tracks released in or after 2000. This difference suggests that there is still room for improvement, particularly in identifying more recently released tracks.
 
+
+## Fairness Analysis
+
+### Group Selection
+
+To investigate the fairness of my final model, I examined whether the model performs differently for tracks with lower and higher danceability scores.
+
+I selected danceability as the grouping variable because it is the primary musical characteristic investigated throughout this project and is also one of the features used in the prediction model.
+
+I used the median danceability score of the training dataset, which is approximately 0.515, as the threshold for separating tracks into two groups.
+
+- Group X: Tracks with low danceability.
+- Group Y: Tracks with high danceability.
+
+Using the median allows me to compare two groups with approximately equal numbers of observations.
+
+### Evaluation Metric
+
+I selected the F1 score as the evaluation metric for the fairness analysis, consistent with the primary evaluation metric used to evaluate the baseline and final models.
+
+| Group | Number of Tracks | F1 Score |
+|---|---:|---:|
+| Low Danceability | 8,877 | 0.491228 |
+| High Danceability | 8,950 | 0.774431 |
+
+The observed results indicate that the final model performs better on tracks with higher danceability scores.
+
+### Hypotheses
+
+**Null Hypothesis:** The final model performs equally well for tracks with low and high danceability, and the observed difference in F1 scores is due to random chance.
+
+**Alternative Hypothesis:** The final model performs worse for tracks with low danceability than for tracks with high danceability.
+
+**Test Statistic:** Difference in F1 score between the high-danceability group and the low-danceability group.
+
+**Significance Level:** 0.05
+
+### Permutation Test
+
+Under the null hypothesis, group membership is assumed to be exchangeable. I randomly shuffled the danceability group labels while keeping the actual and predicted release periods unchanged.
+
+For each permutation, I calculated the F1 score for both groups and recorded the difference between their F1 scores.
+
+I repeated this process 10,000 times to generate an empirical null distribution.
+
+<iframe src="assets/fairness_analysis.html" width="100%" height="500" frameborder="0"></iframe>
+
+**Observed Test Statistic:** 0.283203
+
+**Empirical P-value:** 0.0
+
+### Conclusion
+
+None of the 10,000 simulated differences in F1 scores were greater than or equal to the observed difference.
+
+Since the empirical p-value is smaller than the significance level of 0.05, I reject the null hypothesis.
+
+There is statistically significant evidence that the final model performs worse on tracks with low danceability than on tracks with high danceability under the permutation test assumptions.
+
+Although the final model improved substantially compared with the baseline model, its performance is not consistent across the two danceability groups.
+
+One possible explanation is that higher danceability scores may provide more useful information for distinguishing tracks released in or after 2000. Differences in the proportion of tracks from each release period within the two groups may also influence their F1 scores.
+
+Further investigation would be necessary to determine the reasons for this performance difference.
