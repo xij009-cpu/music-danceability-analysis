@@ -52,3 +52,9 @@ I examined the distribution of danceability scores for tracks released from 1920
 ></iframe>
 
 The distribution of danceability scores is unimodal, with the highest concentration of tracks having scores around 0.6. Moderate to high danceability scores are more common than very low danceability scores in the dataset.
+
+To better understand the representation of different release periods in the dataset, I also examined the distribution of tracks across decades.
+
+<iframe src="assets/tracks_by_decade.html" width="100%" height="500" frameborder="0"></iframe>
+
+The number of tracks generally increases from the 1920s to the 1990s. Earlier decades contain considerably fewer observations than more recent decades. This uneven representation should be considered when interpreting average danceability across decades.
