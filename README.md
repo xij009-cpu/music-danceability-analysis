@@ -44,6 +44,7 @@ The following table displays the first five rows of the cleaned dataset, includi
 | St. Louis Blues | 1923 | 1920 | 0.355 | soul |
 | St. Louis Blues (with Louis Armstrong) | 1923 | 1920 | 0.408 | soul |
 | Sobbin' Hearted Blues | 1923 | 1920 | 0.415 | soul |
+
 ### Univariate Analysis
 
 I examined the distribution of danceability scores for tracks released from 1920 onward to better understand the primary variable in my research question.
