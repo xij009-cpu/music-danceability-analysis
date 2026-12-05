@@ -161,3 +161,52 @@ There is insufficient statistical evidence that the missingness of follower info
 Overall, the permutation tests provide statistically significant evidence that the missingness of follower information is associated with artists' average track release years, while there is insufficient evidence of an association with average track energy.
 
 These findings suggest that follower information is unlikely to be Missing Completely at Random (MCAR), since its missingness is associated with an observed variable. However, these results alone cannot establish whether the underlying missingness mechanism is MAR or NMAR.
+
+
+## Hypothesis Testing
+
+To further investigate the relationship between release year and danceability, I conducted a hypothesis test comparing tracks released before 2000 with tracks released in or after 2000 among the five selected musical genres.
+
+Since a track may belong to multiple genres, I removed duplicated track IDs to ensure that each track contributed only once to the hypothesis test. The resulting dataset contains 89,131 unique tracks.
+
+### Hypotheses
+
+**Null Hypothesis:** The distribution of danceability scores is the same for tracks released before 2000 and tracks released in or after 2000.
+
+**Alternative Hypothesis:** Tracks released in or after 2000 have higher average danceability scores than tracks released before 2000.
+
+**Test Statistic:** Difference in mean danceability between tracks released in or after 2000 and tracks released before 2000.
+
+**Significance Level:** 0.05
+
+I selected the difference in means as the test statistic because danceability is a quantitative variable, and my research question specifically compares the average danceability of two groups.
+
+### Observed Results
+
+| Release Period | Number of Tracks | Mean Danceability |
+|---|---:|---:|
+| Before 2000 | 64,218 | 0.469657 |
+| 2000 or later | 24,913 | 0.614281 |
+
+The observed difference in mean danceability is approximately 0.1446, indicating that more recently released tracks have higher average danceability scores in the selected dataset.
+
+### Permutation Test
+
+Under the null hypothesis, danceability scores are distributed in the same way regardless of release period. I randomly shuffled the release period labels while keeping the danceability scores unchanged.
+
+I repeated this process 10,000 times and calculated the difference in mean danceability for each permutation to generate an empirical null distribution.
+
+<iframe src="assets/hypothesis_test.html" width="100%" height="500" frameborder="0"></iframe>
+
+**Observed Test Statistic:** 0.144624
+
+**Empirical P-value:** 0.0
+
+### Conclusion
+
+None of the 10,000 simulated test statistics were greater than or equal to the observed test statistic. Since the empirical p-value is smaller than the significance level of 0.05, I reject the null hypothesis.
+
+There is statistically significant evidence that tracks released in or after 2000 have higher average danceability scores than tracks released before 2000 among the five selected musical genres.
+
+This result supports the overall trend observed in the exploratory data analysis. However, it does not establish that release year directly causes changes in danceability, since other factors, such as genre representation, may also contribute to the observed difference.
+
