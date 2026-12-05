@@ -58,3 +58,13 @@ To better understand the representation of different release periods in the data
 <iframe src="assets/tracks_by_decade.html" width="100%" height="500" frameborder="0"></iframe>
 
 The number of tracks generally increases from the 1920s to the 1990s. Earlier decades contain considerably fewer observations than more recent decades. This uneven representation should be considered when interpreting average danceability across decades.
+
+### Bivariate Analysis
+
+#### Average Danceability Across Decades
+
+To investigate how danceability has changed over time, I calculated the average danceability of tracks released in each decade from 1920 onward.
+
+<iframe src="assets/danceability_by_decade.html" width="100%" height="500" frameborder="0"></iframe>
+
+Average danceability declined from approximately 0.604 in the 1920s to 0.476 in the 1940s. Beginning in the 1950s, average danceability gradually increased through the 2000s. This suggests that the evolution of danceability has not followed a consistently increasing or decreasing trend over time.
